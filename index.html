@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>贪吃蛇游戏 - Snake Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-snake"></i> 贪吃蛇游戏</h1>
+            <p class="subtitle">经典贪吃蛇 - 直接在浏览器中游玩</p>
+        </header>
+
+        <div class="game-area">
+            <div class="left-panel">
+                <div class="game-board">
+                    <canvas id="game-canvas" width="600" height="400"></canvas>
+                </div>
+                <div class="controls">
+                    <button id="start-btn" class="btn btn-start"><i class="fas fa-play"></i> 开始游戏</button>
+                    <button id="pause-btn" class="btn btn-pause"><i class="fas fa-pause"></i> 暂停</button>
+                    <button id="restart-btn" class="btn btn-restart"><i class="fas fa-redo"></i> 重新开始</button>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="info-box">
+                    <h2><i class="fas fa-info-circle"></i> 游戏信息</h2>
+                    <div class="info-item">
+                        <span class="info-label">当前分数:</span>
+                        <span id="score" class="info-value">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">最高分:</span>
+                        <span id="high-score" class="info-value">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">游戏状态:</span>
+                        <span id="game-status" class="info-value">等待开始</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">蛇身长度:</span>
+                        <span id="snake-length" class="info-value">3</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">游戏速度:</span>
+                        <span id="game-speed" class="info-value">150ms/格</span>
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <h2><i class="fas fa-keyboard"></i> 操作说明</h2>
+                    <ul class="controls-list">
+                        <li><span class="key">↑</span> 向上移动</li>
+                        <li><span class="key">↓</span> 向下移动</li>
+                        <li><span class="key">←</span> 向左移动</li>
+                        <li><span class="key">→</span> 向右移动</li>
+                        <li><span class="key">空格</span> 暂停/继续</li>
+                        <li><span class="key">Enter</span> 重新开始</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <h2><i class="fas fa-trophy"></i> 得分规则</h2>
+                    <ul class="scoring-list">
+                        <li>吃到食物: <span class="score-value">+10 分</span></li>
+                        <li>蛇身长度: <span class="score-value">每吃一个食物+1</span></li>
+                        <li>游戏速度: <span class="score-value">每得50分加快10%</span></li>
+                    </ul>
+                    <p class="note">避免撞到墙壁或自己的身体，否则游戏结束！</p>
+                </div>
+
+                <div class="info-box">
+                    <h2><i class="fas fa-palette"></i> 皮肤选择</h2>
+                    <div class="skin-grid">
+                        <div class="skin-option active" data-skin="classic">
+                            <div class="skin-preview">
+                                <div class="skin-head" style="background: #4CAF50;"></div>
+                                <div class="skin-body" style="background: #8BC34A;"></div>
+                                <div class="skin-food" style="background: #FF5252;"></div>
+                            </div>
+                            <span class="skin-name">经典绿</span>
+                        </div>
+                        <div class="skin-option" data-skin="blue">
+                            <div class="skin-preview">
+                                <div class="skin-head" style="background: #2196F3;"></div>
+                                <div class="skin-body" style="background: #64B5F6;"></div>
+                                <div class="skin-food" style="background: #5C6BC0;"></div>
+                            </div>
+                            <span class="skin-name">蓝色风暴</span>
+                        </div>
+                        <div class="skin-option" data-skin="purple">
+                            <div class="skin-preview">
+                                <div class="skin-head" style="background: #9C27B0;"></div>
+                                <div class="skin-body" style="background: #CE93D8;"></div>
+                                <div class="skin-food" style="background: #7B1FA2;"></div>
+                            </div>
+                            <span class="skin-name">紫罗兰</span>
+                        </div>
+                        <div class="skin-option" data-skin="orange">
+                            <div class="skin-preview">
+                                <div class="skin-head" style="background: #FF5722;"></div>
+                                <div class="skin-body" style="background: #FF8A65;"></div>
+                                <div class="skin-food" style="background: #E65100;"></div>
+                            </div>
+                            <span class="skin-name">火焰橙</span>
+                        </div>
+                        <div class="skin-option" data-skin="dark">
+                            <div class="skin-preview">
+                                <div class="skin-head" style="background: #424242;"></div>
+                                <div class="skin-body" style="background: #757575;"></div>
+                                <div class="skin-food" style="background: #1B1B1B;"></div>
+                            </div>
+                            <span class="skin-name">暗黑系</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>贪吃蛇游戏 | 使用HTML5 Canvas和JavaScript构建 | 双击 <strong>play.bat</strong> 可直接在桌面运行</p>
+        </footer>
+    </div>
+
+    <div id="game-over" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-skull-crossbones"></i> 游戏结束!</h2>
+            <p>你的最终分数: <span id="final-score">0</span></p>
+            <p>蛇身长度: <span id="final-length">3</span></p>
+            <p>本次游戏时长: <span id="game-time">0</span> 秒</p>
+            <button id="play-again-btn" class="btn btn-start"><i class="fas fa-redo"></i> 再玩一次</button>
+        </div>
+    </div>
+
+    <div id="pause-modal" class="modal">
+        <div class="modal-content">
+            <h2><i class="fas fa-pause-circle"></i> 游戏已暂停</h2>
+            <p>按 <span class="key">空格</span> 或点击按钮继续</p>
+            <button id="resume-btn" class="btn btn-start"><i class="fas fa-play"></i> 继续游戏</button>
+        </div>
+    </div>
+
+    <script src="snake.js"></script>
+</body>
+</html>
